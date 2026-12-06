@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>MaskerLens — Analisis Sentimen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#"><span class="brand-icon">M</span><span>Masker<span class="accent">Lens</span><small>REVIEW INTELLIGENCE</small></span></a>
+  <nav><a href="#analisis">Analisis</a><a href="#batch">Analisis massal</a><a href="#riwayat">Riwayat</a><a href="#model">Performa model</a></nav>
+</div></header>
+<main>
+<section class="hero" id="analisis"><div class="wrap">
+  <div class="eyebrow"><span class="pulse"></span> ANALISIS SENTIMEN BAHASA INDONESIA</div>
+  <div class="hero-grid">
+    <div class="intro">
+      <h1>Pahami suara<br><span class="gradient">pelanggan Anda.</span></h1>
+      <p>Analisis ulasan masker dengan model machine learning yang dilatih ulang menggunakan teks asli, contoh keluhan, dan deteksi kata negasi.</p>
+      <div class="trust"><span>✦</span> Naive Bayes yang diseimbangkan <span>·</span> Bahasa Indonesia</div>
+    </div>
+    <section class="panel composer">
+      <div class="panel-head"><div><span class="step">01 / INPUT</span><h2>Masukkan ulasan</h2></div><span class="tag">SINGLE REVIEW</span></div>
+      <label class="sr" for="text">Teks ulasan</label>
+      <textarea id="text" maxlength="2000" rows="5" placeholder="Contoh: masker nya jelek, bau plastik menyengat dan talinya gampang putus..."></textarea>
+      <div class="input-meta"><span id="count">0 / 2.000 karakter</span><span>Ctrl + Enter untuk analisis</span></div>
+      <div class="examples"><span class="muted">Coba:</span>
+        <button class="ex" type="button" data-text="masker nya jelek bau plastik menyengat">Keluhan: jelek & bau</button>
+        <button class="ex" type="button" data-text="masker nyaman dipakai, tidak bau dan tidak panas">Positif: nyaman</button>
+        <button class="ex" type="button" data-text="masker bagus tapi tali gampang putus">Campuran</button>
+      </div>
+      <div class="actions"><button id="go" class="primary" type="button">Analisis ulasan <span>↗</span></button><button id="clear" class="secondary" type="button">Hapus</button></div>
+      <p id="err" class="error" role="alert" hidden></p>
+    </section>
+  </div>
+</div></section>
+
+<section class="wrap result-section" id="result-section">
+  <div class="section-label">02 / HASIL ANALISIS</div>
+  <div class="result-grid">
+    <section class="panel result-panel">
+      <div class="panel-head"><div><span class="step">PREDIKSI MODEL</span><h2>Hasil sentimen</h2></div><span class="live"><i></i> LIVE RESULT</span></div>
+      <div id="empty" class="empty"><div class="empty-icon">✳</div><h3>Menunggu ulasan</h3><p>Hasil analisis akan tampil di sini setelah Anda menekan tombol analisis.</p></div>
+      <div id="verdict" hidden></div>
+      <div id="feedback-tools" class="feedback-tools" hidden>
+        <span>Hasil kurang tepat?</span>
+        <button type="button" class="correct-btn" data-label="Positif">Koreksi: Positif</button>
+        <button type="button" class="correct-btn" data-label="Negatif">Koreksi: Negatif</button>
+        <small id="feedback-status" aria-live="polite"></small>
+      </div>
+      <div id="probability" class="probability" hidden>
+        <div class="prob-head"><span>Distribusi probabilitas</span><span id="prob-total">100%</span></div>
+        <div class="stack"><span id="bar-pos"></span><span id="bar-neg"></span></div>
+        <div class="legend"><span><i class="dot pos-dot"></i>Positif <b id="p-pos">0%</b></span><span><i class="dot neg-dot"></i>Negatif <b id="p-neg">0%</b></span></div>
+      </div>
+    </section>
+    <section class="panel words-panel">
+      <div class="panel-head"><div><span class="step">MODEL EXPLAINABILITY</span><h2>Kata berpengaruh</h2></div></div>
+      <div id="word-empty" class="empty compact"><p>Kata-kata yang memengaruhi prediksi akan muncul di sini.</p></div>
+      <div id="words" class="chips" hidden></div>
+      <p class="hint">Hijau = cenderung positif · Merah = cenderung negatif. Ini adalah kontribusi fitur model, bukan penjelasan sebab-akibat.</p>
+      <div id="clean-wrap" class="clean-wrap" hidden><span>TEKS YANG DIPROSES</span><code id="clean"></code></div>
+    </section>
+  </div>
+</section>
+
+<section class="batch-section" id="batch"><div class="wrap">
+  <div class="section-label">03 / BATCH PROCESSING</div><div class="batch-head"><div><h2>Analisis banyak ulasan.</h2><p>Unggah CSV atau Excel dengan kolom <b>Ulasan</b>. Maksimal 1.000 baris dan 5 MB.</p></div><span class="batch-icon">▤</span></div>
+  <label class="drop" id="drop"><input type="file" id="file" accept=".csv,.xlsx"><span class="upload-icon">↑</span><b id="fileName">Pilih file atau seret ke area ini</b><small>Format .CSV atau .XLSX</small></label>
+  <p id="berr" class="error" role="alert" hidden></p>
+  <div id="batch-results" hidden>
+    <div class="summary">
+      <div class="sum-card"><span>POSITIF</span><strong class="pos-text" id="nPos">0</strong></div>
+      <div class="sum-card"><span>NEGATIF</span><strong class="neg-text" id="nNeg">0</strong></div>
+      <div class="sum-card"><span>PERLU DICEK</span><strong id="nReview">0</strong></div>
+      <button id="dl" class="secondary" type="button">↓ Unduh CSV</button>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>ULASAN</th><th>SENTIMEN</th><th>PROBABILITAS POSITIF</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="trunc" class="hint" hidden>File lebih dari 1.000 baris; hanya 1.000 baris pertama dianalisis.</p>
+  </div>
+</div></section>
+
+<section class="history-section" id="riwayat"><div class="wrap">
+  <div class="section-label">04 / RIWAYAT LOKAL</div>
+  <div class="history-head"><div><h2>Aktivitas analisis.</h2><p>Riwayat tersimpan di browser perangkat ini, bukan dikirim ke server.</p></div><button id="clear-history" class="secondary" type="button">Hapus riwayat</button></div>
+  <div id="history-list" class="history-list"><div class="history-empty">Belum ada riwayat analisis.</div></div>
+</div></section>
+
+<section class="wrap model-section" id="model">
+  <div class="section-label">05 / TRANSPARANSI MODEL</div><h2>Model yang lebih peka<br>terhadap keluhan.</h2>
+  <p class="model-intro">Model dilatih ulang dari teks ulasan asli, bukan kolom hasil preprocessing lama yang berpotensi menghilangkan konteks kalimat.</p>
+  {% if m %}
+  <div class="metric-grid">
+    <div class="metric-card"><span>AKURASI DATA UJI</span><strong>{{ '%.1f'|format(m.accuracy*100) }}<small>%</small></strong><p>{{ m.n_test }} ulasan asli pada data uji</p></div>
+    <div class="metric-card"><span>F1-MACRO</span><strong>{{ '%.3f'|format(m.f1_macro_test) }}</strong><p>Rata-rata performa dua kelas</p></div>
+    <div class="metric-card"><span>DATA ASLI</span><strong>{{ m.n_total }}</strong><p>{{ m.class_counts.Negatif }} negatif · {{ m.class_counts.Positif }} positif</p></div>
+  </div>
+  <div class="panel metrics-panel"><h3>Performa per kelas</h3><table><thead><tr><th>KELAS</th><th>PRECISION</th><th>RECALL</th><th>F1-SCORE</th><th>DATA UJI</th></tr></thead><tbody>
+  {% for c in m.labels %}<tr><td><b>{{ c }}</b></td><td>{{ '%.2f'|format(m.per_class[c]['precision']) }}</td><td>{{ '%.2f'|format(m.per_class[c]['recall']) }}</td><td>{{ '%.2f'|format(m.per_class[c]['f1-score']) }}</td><td>{{ m.per_class[c]['support']|int }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% endif %}
+  <div class="confusion-wrap">
+    <h3>Confusion matrix data uji</h3>
+    <p class="hint">Baris = label aktual · kolom = prediksi model.</p>
+    <div class="matrix-grid">
+      <div class="matrix-label"></div><div class="matrix-label">Pred. Negatif</div><div class="matrix-label">Pred. Positif</div>
+      <div class="matrix-label">Aktual Negatif</div><div class="matrix-cell">{{ m.confusion[0][0] if m else '—' }}</div><div class="matrix-cell miss">{{ m.confusion[0][1] if m else '—' }}</div>
+      <div class="matrix-label">Aktual Positif</div><div class="matrix-cell miss">{{ m.confusion[1][0] if m else '—' }}</div><div class="matrix-cell">{{ m.confusion[1][1] if m else '—' }}</div>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div><h3>Perbaikan yang diterapkan</h3><ul><li>Training memakai teks ulasan asli dan preprocessing yang sama saat prediksi.</li><li>Kata negasi seperti “tidak”, “bukan”, “gak”, dan “nggak” dipertahankan/dinormalisasi.</li><li>Fitur TF-IDF kata dan karakter mengenali frasa serta variasi ejaan.</li><li>Contoh keluhan dan pujian tambahan serta koreksi manual digunakan pada data training saja.</li><li>Prediksi dengan keyakinan rendah ditandai untuk pemeriksaan manual.</li></ul></div>
+    <div><h3>Kata yang sering membedakan kelas</h3><p class="wordline pos-text"><b>Positif:</b> {{ top_pos|join(', ') }}</p><p class="wordline neg-text"><b>Negatif:</b> {{ top_neg|join(', ') }}</p><p class="hint">Catatan: label data awal diturunkan dari rating. Sebagian ulasan bisa berisi keluhan meski ratingnya tinggi, sehingga pelabelan manual tetap diperlukan untuk hasil terbaik.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">MASKERLENS <span>·</span> Proyek analisis sentimen ulasan produk masker</div></footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

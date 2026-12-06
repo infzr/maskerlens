@@ -1,0 +1,40 @@
+test_body_bukan_json (test_app.TestHalamanDanAPI.test_body_bukan_json) ... ok
+test_format_keluaran_prediksi (test_app.TestHalamanDanAPI.test_format_keluaran_prediksi) ... ok
+test_halaman_memuat_metrik_model (test_app.TestHalamanDanAPI.test_halaman_memuat_metrik_model) ... ok
+test_health (test_app.TestHalamanDanAPI.test_health) ... ok
+test_homepage (test_app.TestHalamanDanAPI.test_homepage) ... ok
+test_negasi_membalik_sentimen (test_app.TestHalamanDanAPI.test_negasi_membalik_sentimen) ... ok
+test_ulasan_hanya_simbol_ditolak (test_app.TestHalamanDanAPI.test_ulasan_hanya_simbol_ditolak) ... ok
+test_ulasan_kosong_ditolak (test_app.TestHalamanDanAPI.test_ulasan_kosong_ditolak) ... ok
+test_ulasan_negatif (test_app.TestHalamanDanAPI.test_ulasan_negatif) ... ok
+test_ulasan_positif (test_app.TestHalamanDanAPI.test_ulasan_positif) ... ok
+test_ulasan_terlalu_panjang_ditolak (test_app.TestHalamanDanAPI.test_ulasan_terlalu_panjang_ditolak) ... ok
+test_koreksi_duplikat_tidak_disimpan_dua_kali (test_app.TestKoreksi.test_koreksi_duplikat_tidak_disimpan_dua_kali) ... ok
+test_label_tidak_valid (test_app.TestKoreksi.test_label_tidak_valid) ... ok
+test_simpan_koreksi (test_app.TestKoreksi.test_simpan_koreksi) ... ok
+test_teks_kosong (test_app.TestKoreksi.test_teks_kosong) ... ok
+test_akurasi_minimum (test_app.TestModel.test_akurasi_minimum) ... ok
+test_confusion_matrix_konsisten (test_app.TestModel.test_confusion_matrix_konsisten) ... ok
+test_data_uji_tidak_bocor_ke_training (test_app.TestModel.test_data_uji_tidak_bocor_ke_training) ... ok
+test_f1_macro_minimum (test_app.TestModel.test_f1_macro_minimum) ... ok
+test_model_memprediksi_dua_kelas (test_app.TestModel.test_model_memprediksi_dua_kelas) ... ok
+test_huruf_kecil_dan_tanda_baca (test_app.TestPreprocess.test_huruf_kecil_dan_tanda_baca) ... ok
+test_input_kosong_atau_simbol (test_app.TestPreprocess.test_input_kosong_atau_simbol) ... ok
+test_kata_negasi_tidak_dibuang (test_app.TestPreprocess.test_kata_negasi_tidak_dibuang) ... ok
+test_normalisasi_negasi (test_app.TestPreprocess.test_normalisasi_negasi) ... ok
+test_batas_1000_baris (test_app.TestUnggahFile.test_batas_1000_baris) ... ok
+test_csv_koma (test_app.TestUnggahFile.test_csv_koma) ... ok
+test_csv_latin1 (test_app.TestUnggahFile.test_csv_latin1) ... ok
+test_csv_titik_koma_hasil_excel_indonesia (test_app.TestUnggahFile.test_csv_titik_koma_hasil_excel_indonesia) ... ok
+test_csv_utf8_bom (test_app.TestUnggahFile.test_csv_utf8_bom) ... ok
+test_file_lebih_dari_5mb_ditolak (test_app.TestUnggahFile.test_file_lebih_dari_5mb_ditolak) ... ok
+test_format_tidak_didukung (test_app.TestUnggahFile.test_format_tidak_didukung) ... ok
+test_kolom_ulasan_tidak_ada (test_app.TestUnggahFile.test_kolom_ulasan_tidak_ada) ... ok
+test_nama_kolom_tidak_peka_huruf_besar (test_app.TestUnggahFile.test_nama_kolom_tidak_peka_huruf_besar) ... ok
+test_tanpa_file (test_app.TestUnggahFile.test_tanpa_file) ... ok
+test_xlsx (test_app.TestUnggahFile.test_xlsx) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.335s
+
+OK
